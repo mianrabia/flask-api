@@ -1,0 +1,30 @@
+version: '3.8'
+
+services: 
+  api:
+    build: ./api
+    container_name: flask-api
+    ports:
+      - '5000:5000' # Added space after dash
+    environment:
+      - FLASK_ENV=development # Added space after dash
+    volumes:
+      - ./api:/app # Added space after dash
+    networks:
+      - app-network # Added space after dash
+    
+  frontend:
+    image: nginx:alpine
+    container_name: frontend
+    ports:
+      - '8080:80' # Added space after dash
+    volumes:
+      - ./frontend:/usr/share/nginx/html # Added space after dash
+    networks:
+      - app-network # Added space after dash
+    depends_on:
+      - api
+
+networks:
+  app-network:
+    driver: bridge # Added space after colon
